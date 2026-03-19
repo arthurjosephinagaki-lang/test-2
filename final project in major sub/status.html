@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Check Enrollment Status | NMHS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">National Maybunga High<span>School</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Studentsdashboard.html">Dashboard</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content">
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2>Track My Enrollment</h2>
+                <p>Enter your LRN to see your application status.</p>
+                <div class="input-group">
+                    <label>Enter LRN</label>
+                    <input type="text" id="checkLRN" placeholder="e.g. 123456789">
+                </div>
+                <button onclick="checkStatus()" class="btn-enroll">Check Status</button>
+
+                <div id="statusResult" style="margin-top: 20px; display: none; padding: 20px; border-radius: 8px;">
+                    <h3 id="studentNameDisplay"></h3>
+                    <p>Status: <strong id="currentStatus"></strong></p>
+                    <p id="statusNote" style="font-size: 0.9em; color: #666;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function checkStatus() {
+            const lrn = document.getElementById('checkLRN').value.trim();
+            const students = JSON.parse(localStorage.getItem("students")) || [];
+            const resultDiv = document.getElementById('statusResult');
+
+            const student = students.find(s => s.lrn === lrn);
+
+            if (student) {
+                resultDiv.style.display = "block";
+                document.getElementById('studentNameDisplay').innerText = "Hi, " + student.name + "!";
+
+                // If no status is set yet, default to "Pending"
+                const status = student.status || "In Progress / Pending";
+                const statusDisplay = document.getElementById('currentStatus');
+                statusDisplay.innerText = status;
+
+                // Color coding
+                if (status === "Accepted") {
+                    resultDiv.style.backgroundColor = "#e8f5e9";
+                    statusDisplay.style.color = "#2e7d32";
+                    document.getElementById('statusNote').innerText = "Congratulations! Please wait for further instructions via email.";
+                } else {
+                    resultDiv.style.backgroundColor = "#fff3e0";
+                    statusDisplay.style.color = "#ef6c00";
+                    document.getElementById('statusNote').innerText = "Your documents are currently being reviewed by the registrar.";
+                }
+            } else {
+                alert("LRN not found. Please make sure you have submitted the enrollment form.");
+            }
+        }
+    </script>
+</body>
+
+</html>

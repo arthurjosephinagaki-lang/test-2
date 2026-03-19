@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">National Maybunga High<span>School</span></div>
+        <nav>
+            <ul>
+                <li><a href="enrollment.html">Enrollment</a></li>
+                <li><a href="dashboard.html">Students</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="content">
+        <h2>Enrolled Students</h2>
+
+        <h3>STEM (<span id="stemCount">0</span>)</h3>
+        <ul id="stemList"></ul>
+
+        <h3>ABM (<span id="abmCount">0</span>)</h3>
+        <ul id="abmList"></ul>
+
+        <h3>HUMSS (<span id="humssCount">0</span>)</h3>
+        <ul id="humssList"></ul>
+
+        <h3>GAS (<span id="gasCount">0</span>)</h3>
+        <ul id="gasList"></ul>
+
+        <h3>TVL - HE (<span id="tvlheCount">0</span>)</h3>
+        <ul id="tvlheList"></ul>
+
+        <h3>TVL - ICT (<span id="tvlictCount">0</span>)</h3>
+        <ul id="tvlictList"></ul>
+
+        <h3>TVL - Industrial Arts (<span id="tvliaCount">0</span>)</h3>
+        <ul id="tvliaList"></ul>
+        <hr>
+        <h2>Total Students: <span id="total">0</span></h2>
+
+        <table width="100%" id="table">
+            <tr>
+                <th>Name</th>
+                <th>LRN</th>
+                <th>Grade</th>
+                <th>Strand</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </table>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if (localStorage.getItem("isAdmin") !== "true") {
+            alert("Access Denied! Admin only.");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>
